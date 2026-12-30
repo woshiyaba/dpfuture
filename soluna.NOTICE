@@ -1,12 +1,15 @@
-Soluna runtime for macOS on Apple silicon
-========================================
+Soluna runtimes for macOS and Windows
+=====================================
 
-soluna-m is the unmodified soluna-macos-arm64 binary from the Soluna
-nightly release published on 2026-12-28. The file was renamed for local use.
+Both binaries are unmodified assets from the Soluna nightly release
+published on 2026-12-28.
 
 Release    https://github.com/cloudwu/soluna/releases/tag/nightly
 Source     https://github.com/cloudwu/soluna/tree/dd6bd83bcd5abd321475b2fce1d5e482106445a8
-SHA-256    d4099784b898d9434ca1bd60545fba334ca81f78d2a9b95488c532272b2ca00b
+
+SHA-256
+d4099784b898d9434ca1bd60545fba334ca81f78d2a9b95488c532272b2ca00b  soluna-macos-arm64
+863ab2f46a0d43534c95c4a2e764bd8c551e92953cfe7d526949633b03f23353  soluna-windows-amd64.exe
 
 Soluna
 ------

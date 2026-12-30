@@ -4,36 +4,39 @@
 
 ## 快速启动
 
-### Apple 芯片 Mac（macOS 26 及以上）
+仓库已内置 Windows x64 和 Apple 芯片 Mac 的 [Soluna 运行时](./soluna.NOTICE)，无需另装引擎或拉取子模块。
 
-仓库已内置 [Soluna 运行时 `soluna-m`](./soluna-m.NOTICE)，无需下载或编译引擎，也无需拉取子模块。
+**已有项目**时，在 `main.game` 所在目录双击对应的启动脚本，或在该目录运行右侧命令。
 
-**首次启动**时，在终端中克隆仓库并运行游戏。
+| 平台 | 双击启动 | 终端启动 |
+| --- | --- | --- |
+| Windows x64 | `start-windows.bat` | `.\start-windows.bat` |
+| Apple 芯片 Mac（macOS 26 及以上） | `start-macos.command` | `./start-macos.command` |
+
+**首次下载**时，先克隆仓库，再按上表启动。也可以[下载 ZIP](https://github.com/woshiyaba/dpfuture/archive/refs/heads/main.zip) 并完整解压后双击脚本。
 
 ```sh
 git clone https://github.com/woshiyaba/dpfuture.git
 cd dpfuture
-./soluna-m main.game
 ```
 
-**已下载项目**的用户只需在 `main.game` 所在目录运行一条命令。
+### 启动问题
+
+- **Windows** 如果提示缺少 `MSVCP140.dll` 或 `VCRUNTIME140*.dll`，请安装 [Microsoft Visual C++ 运行库（x64）](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170) 后重试。
+- **macOS** 如果提示 `Permission denied`，在项目根目录执行一次 `chmod +x start-macos.command soluna-macos-arm64` 后重试。
+
+### 直接运行引擎
+
+两个脚本都会自动切换到游戏目录。也可以在项目根目录直接运行 `.\soluna-windows-amd64.exe main.game`（Windows）或 `./soluna-macos-arm64 main.game`（macOS）。
+
+### Linux 和其他平台
+
+Linux x64 用户请从 [Soluna 发布页](https://github.com/cloudwu/soluna/releases/tag/nightly) 下载 `soluna-linux-amd64`（API 3），放在 `main.game` 所在目录，然后运行以下命令。如缺少中文字体，可安装 `WenQuanYi Micro Hei`。
 
 ```sh
-./soluna-m main.game
+chmod +x ./soluna-linux-amd64
+./soluna-linux-amd64 main.game
 ```
-
-如果提示 `Permission denied`，先执行一次 `chmod +x ./soluna-m`，再重新启动。
-
-### Windows 和 Linux
-
-克隆本仓库或下载并解压代码。从 [Soluna 发布页](https://github.com/cloudwu/soluna/releases/tag/nightly) 下载对应的运行时（API 3），放在 `main.game` 所在目录，然后在该目录启动游戏。
-
-| 平台 | 运行时文件名 | 启动命令 |
-| --- | --- | --- |
-| Windows x64（PowerShell） | `soluna-windows-amd64.exe` | `.\soluna-windows-amd64.exe main.game` |
-| Linux x64 | `soluna-linux-amd64` | `./soluna-linux-amd64 main.game` |
-
-Linux 首次运行前执行 `chmod +x ./soluna-linux-amd64`。如缺少中文字体，可安装 `WenQuanYi Micro Hei`。
 
 其他平台（包括 Intel Mac）需自行安装兼容的 [Soluna](https://github.com/cloudwu/soluna)（API 3）。如果 `soluna` 已加入 `PATH`，在项目根目录运行 `soluna main.game` 即可。
 

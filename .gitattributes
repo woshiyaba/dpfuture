@@ -1,0 +1,4 @@
+/start-macos.command text eol=lf
+/start-windows.bat text eol=crlf
+/soluna-macos-arm64 binary
+/soluna-windows-amd64.exe binary

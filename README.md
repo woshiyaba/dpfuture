@@ -4,36 +4,39 @@
 
 ## Quick start
 
-### Apple silicon Macs running macOS 26 or later
+The [Soluna runtimes](./soluna.NOTICE) for Windows x64 and Apple silicon Macs are included. You can skip the engine download and submodule checkout.
 
-The [Soluna runtime `soluna-m`](./soluna-m.NOTICE) is included. You can skip the engine download, submodule checkout and build.
+**Already have the project?** Double-click the launcher next to `main.game` or run the command from that directory.
 
-**First launch** — clone the repository and start the game in Terminal.
+| Platform | Double-click | Terminal command |
+| --- | --- | --- |
+| Windows x64 | `start-windows.bat` | `.\start-windows.bat` |
+| Apple silicon Mac (macOS 26 or later) | `start-macos.command` | `./start-macos.command` |
+
+**First time?** Clone the repository, then use the launcher above. You can also [download the ZIP](https://github.com/woshiyaba/dpfuture/archive/refs/heads/main.zip) and extract the entire archive before launching.
 
 ```sh
 git clone https://github.com/woshiyaba/dpfuture.git
 cd dpfuture
-./soluna-m main.game
 ```
 
-**Already have the project?** Run this command from the directory containing `main.game`.
+### Troubleshooting
+
+- **Windows** — If `MSVCP140.dll` or `VCRUNTIME140*.dll` is missing, install the [Microsoft Visual C++ Redistributable (x64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) and try again.
+- **macOS** — If you see `Permission denied`, run `chmod +x start-macos.command soluna-macos-arm64` once in the project root and try again.
+
+### Run the engine directly
+
+Both launchers switch to the game directory automatically. From that directory, you can also run `.\soluna-windows-amd64.exe main.game` on Windows or `./soluna-macos-arm64 main.game` on macOS.
+
+### Linux and other platforms
+
+On Linux x64, download `soluna-linux-amd64` (API 3) from [Soluna releases](https://github.com/cloudwu/soluna/releases/tag/nightly), put it next to `main.game` and run the commands below. For Simplified Chinese, install `WenQuanYi Micro Hei` if needed.
 
 ```sh
-./soluna-m main.game
+chmod +x ./soluna-linux-amd64
+./soluna-linux-amd64 main.game
 ```
-
-If you see `Permission denied`, run `chmod +x ./soluna-m` once and try again.
-
-### Windows and Linux
-
-Clone this repository or download and extract the source archive. Download the matching [Soluna runtime](https://github.com/cloudwu/soluna/releases/tag/nightly) (API 3), place it next to `main.game` and run the command from that directory.
-
-| Platform | Runtime filename | Launch command |
-| --- | --- | --- |
-| Windows x64 (PowerShell) | `soluna-windows-amd64.exe` | `.\soluna-windows-amd64.exe main.game` |
-| Linux x64 | `soluna-linux-amd64` | `./soluna-linux-amd64 main.game` |
-
-On Linux, run `chmod +x ./soluna-linux-amd64` before the first launch. For Simplified Chinese, install `WenQuanYi Micro Hei` if needed.
 
 On other platforms, including Intel Macs, install a compatible [Soluna](https://github.com/cloudwu/soluna) runtime (API 3). If `soluna` is on your `PATH`, run `soluna main.game` from the project root.
 
