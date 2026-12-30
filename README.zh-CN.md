@@ -28,6 +28,18 @@
 
 ### 本地体验
 
+#### Apple 芯片 Mac（macOS 26 及以上）
+
+仓库已包含 [Soluna 运行时 `soluna-m`](./soluna-m.NOTICE)。直接克隆即可，无需拉取引擎子模块或编译。
+
+```sh
+git clone https://github.com/woshiyaba/dpfuture.git
+cd dpfuture
+./soluna-m main.game
+```
+
+#### 其他平台
+
 - 下载 [soluna](https://github.com/cloudwu/soluna/releases/tag/nightly)（游戏引擎运行时框架）。
 - 克隆本游戏仓库。
 - （可选）Linux 用户如需简体中文，请安装字体 `WenQuanYi Micro Hei`。

@@ -28,6 +28,18 @@ Click the "Play Online" button above to play the game in your browser.
 
 ### Play Locally
 
+#### Apple silicon Macs running macOS 26 or later
+
+This repository includes the [Soluna runtime `soluna-m`](./soluna-m.NOTICE). A regular clone is enough to play. You can skip the engine submodule and build steps.
+
+```sh
+git clone https://github.com/woshiyaba/dpfuture.git
+cd dpfuture
+./soluna-m main.game
+```
+
+#### Other platforms
+
 - Download [soluna](https://github.com/cloudwu/soluna/releases/tag/nightly) (the game engine runtime).
 - Clone the game repository.
 - (Optional) For Linux users with Simplified Chinese, install the font `WenQuanYi Micro Hei`.
