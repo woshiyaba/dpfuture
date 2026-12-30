@@ -5,16 +5,16 @@ local vcard = require "visual.card"
 local card = require "gameplay.card"
 local rules = require "core.rules".phase
 local mouse = require "core.mouse"
-local vdesktop = require "visual.desktop"
 local look = require "gameplay.look"
 local sync = require "gameplay.sync"
 local loadsave = require "core.loadsave"
-local ui = require "core.rules".ui
 local desktop = require "gameplay.desktop"
+local journal = require "gameplay.journal"
+local report = require "gameplay.report"
 
 local UPKEEP_LIMIT <const> = rules.payment.upkeep_limit
 
-global pairs, print, ipairs, print_r, error, next, print_r
+global ipairs
 
 local function payment(homeworld_card)
 	local challenge_card
@@ -22,10 +22,11 @@ local function payment(homeworld_card)
 	local need_suits = card.payment_text(homeworld_card)
 	local cards = card.find_suit("hand", suits, {})
 	
-	local confirm = desktop.confirm(homeworld_card, cards)
+	local upkeep_n = card.upkeep(homeworld_card)
+	local hint = upkeep_n < UPKEEP_LIMIT and "$(hand.payment_cube)" or "$(hand.payment)"
+	local confirm = desktop.confirm(homeworld_card, cards, hint)
 	confirm:set_mask(true)
 	
-	local upkeep_n = card.upkeep(homeworld_card)
 	local focus_state = {}
 	local desc = {
 		need_suits = need_suits,
@@ -40,10 +41,13 @@ local function payment(homeworld_card)
 	if upkeep_n < UPKEEP_LIMIT then
 		desc.upkeep = "$(tips.payment.upkeep)"
 	end
+	report.show()
 	while true do
 		if mouse.get(focus_state) then
 			confirm.notice = focus_state.object == homeworld_card
-			if confirm.notice then
+			if focus_state.active == "button_report" then
+				vtips.set "tips.action.button_report"
+			elseif confirm.notice then
 				vtips.set ("tips.payment.skip", desc)
 			elseif cards[focus_state.object] then
 				desc.suit = card.suit_info(focus_state.object)
@@ -66,6 +70,7 @@ local function payment(homeworld_card)
 		if c == homeworld_card and confirm:click() then
 			-- add challenge card
 			challenge_card = card.draw_card()
+			journal.add("unpaid")
 			break
 		elseif cards[c] then
 			-- use
@@ -73,8 +78,14 @@ local function payment(homeworld_card)
 			card.discard(c)
 			vdesktop.transfer(where, c, "deck")
 			card.upkeep_change(homeworld_card, 1)
+			journal.add("paid", nil, {
+				suit = c.suit, value = c.value, hand = -1,
+				upkeep = card.upkeep(homeworld_card) - upkeep_n,
+			})
 			vcard.flush(homeworld_card)
 			break
+		elseif where == "button_report" then
+			report.open()
 		elseif where == "discard" then
 			confirm:set_mask()
 			local n = card.seen()
@@ -87,6 +98,7 @@ local function payment(homeworld_card)
 		flow.sleep(0)
 	end
 
+	report.hide()
 	confirm:set_mask()
 
 	return challenge_card
@@ -128,6 +140,7 @@ return function ()
 		backs[#backs+1] = c._back
 	end
 	
+	journal.add("challenges", nil, { n = card.count "challenge" })
 	-- wait for moving
 	repeat
 		local moving

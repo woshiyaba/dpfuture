@@ -237,7 +237,7 @@ local function choose(hands)
 	local have_world
 	for _, c in pairs(hands) do
 		if c.type == "world" then
-			vcard.mask(c, true)
+			vcard.mask(c, true, "$(hand.homeworld)")
 			have_world = true
 		end
 	end

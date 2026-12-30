@@ -1,0 +1,58 @@
+# Choose the first world, play the sun, then right-click the tech to cycle effects.
+# After skipping, pay with the sun civilization card and counter with the moon.
+setup :
+	---
+	type : world
+	sector : 22
+	marker : 1S
+	adv : energy
+	---
+	type : blank
+	---
+	type : blank
+	---
+	type : blank
+	---
+	type : blank
+start :
+	---
+	type : drop
+	---
+	type : world
+	sector : 22
+	marker : 6M
+	adv : energy
+	---
+	type : blank
+	marker : 1S
+	---
+	type : blank
+	marker : 2R
+	---
+	type : tech
+	marker : 3K
+	adv :
+		industry
+		energy
+		labor
+	---
+	type : blank
+	marker : 4H
+	---
+	type : blank
+	marker : 5F
+	---
+	type : civ
+	sector : 22
+	marker : 6S
+	victory : culture
+	advancement : R
+	---
+	to : seen
+	marker : 1M
+	---
+	to : seen
+	marker : 2S
+	---
+	to : seen
+	marker : 3R

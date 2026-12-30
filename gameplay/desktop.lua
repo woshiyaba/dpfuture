@@ -130,7 +130,7 @@ function confirm:set_mask(flag)
 			vcard.mask(self.confirm_card, flag)
 		end
 		for c in pairs(self.cards) do
-			vcard.mask(c, flag)
+			vcard.mask(c, flag, flag and self.hint)
 		end
 	else
 		vcard.mask(self.confirm_card, flag)
@@ -178,15 +178,16 @@ function confirm:update()
 			end
 			f = f + 1
 			for c in pairs(self.cards) do
-				vcard.mask(c, COLOR(f))
+				vcard.mask(c, COLOR(f), self.hint)
 			end
 		end
 	end
 end
 
-function desktop.confirm(confirm_card, cards)
+function desktop.confirm(confirm_card, cards, hint)
 	local context = {
 		cards = cards,
+		hint = hint,
 		confirm_card = confirm_card,
 		warning = next(cards) ~= nil,
 		confirm_duration = 0,

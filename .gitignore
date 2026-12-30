@@ -1,5 +1,11 @@
-soluna/
 .DS_Store
-website/node_modules/
-website/dist/
-website/public/runtime
+/soluna-m
+/soluna.exe
+/website/node_modules/
+/website/dist/
+/website/public/runtime/
+/save*.txt
+/backup/
+*.log
+*.saving
+*.save

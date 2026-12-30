@@ -22,6 +22,8 @@ adv :
 	flex : 0.4
 	title :
 		flex : 1
+		top : -14
+		left : 5
 		text : card.civ.title
 		size : 17
 	adv :

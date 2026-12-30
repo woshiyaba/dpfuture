@@ -14,6 +14,7 @@ local vmap = require "visual.map"
 local vbutton = require "visual.button"
 local addadv = require "gameplay.addadv"
 local class = require "core.class"
+local handhint = require "gameplay.handhint"
 local name = require "gameplay.name"
 local action = rules.action
 local table = table
@@ -73,11 +74,7 @@ local function evoke_or_action(c, state, last_action)
 					local action_name = action[c.suit]
 					desc.action = "$(action." .. action[c.suit] .. ")"
 					if state.action then
-						if c.suit == "H" and map.is_safe() then
-							desc.desc = "$(action." .. action[c.suit] .. ".desc.safe)"
-						else
-							desc.desc = "$(action." .. action[c.suit] .. ".desc)"
-						end
+						handhint.describe(c, desc, true)
 						vtips.set("tips.evoke.action.choose", desc)
 					else
 						if action_name == last_action then
@@ -248,7 +245,7 @@ end
 
 local function set_mask(cards, flag)
 	for c in pairs(cards) do
-		vcard.mask(c, flag)
+		vcard.mask(c, flag, flag and "$(hand.colonize)")
 	end
 	vdesktop.draw_pile_focus(flag)
 end

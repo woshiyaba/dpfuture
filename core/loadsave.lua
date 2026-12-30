@@ -18,6 +18,7 @@ function M.load_game()
 		persist.init("deck", data.deck)
 		persist.init("history", data.history)
 		persist.init("game", data.game)
+		persist.init("events", data.events or {})
 		persist.init("track", data.track)
 		persist.init("galaxy", data.galaxy)
 		persist.init("map", data.map)
@@ -59,6 +60,7 @@ function M.sync_game(phase)
 		map = map,
 		track = track,
 		game = game,
+		events = persist.get "events",
 		phase = phase,
 		seed = seed,
 	})

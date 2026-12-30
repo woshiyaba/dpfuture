@@ -211,7 +211,7 @@ do
 	end
 end
 
-local layouts = { "hud", "describe" }
+local layouts = { "hud", "describe", "report" }
 layouts.hud = hud
 layouts.describe = describe
 local SCREEN_CX = 0
@@ -318,7 +318,7 @@ function M.set_text(key, args)
 end
 
 function M.describe(text)
-	DESC = not not text
+	DESC = text and "describe"
 	if text then
 		describe.text = text
 		describe.engine_version = soluna.version
@@ -326,6 +326,17 @@ function M.describe(text)
 		update_desc_list()
 	else
 		describe.text = nil
+	end
+end
+
+function M.report(data)
+	DESC = data and "report"
+	layouts.report = data
+	if data then
+		data.background = describe.background
+		DRAWLIST.report = widget.draw_list("report", data, FONT_ID, SPRITES)
+	else
+		DRAWLIST.report = nil
 	end
 end
 
@@ -396,7 +407,7 @@ function M.set_mouse(x, y)
 	mouse_y = y
 	local test_list
 	if DESC then
-		test_list = TESTLIST.desc
+		test_list = TESTLIST[DESC]
 	else
 		test_list = TESTLIST.hud
 	end
@@ -459,7 +470,7 @@ function M.draw(count)
 	
 	if CAMERA then close_camera() end
 	if DESC then
-		widget.draw(BATCH, DRAWLIST.describe)
+		widget.draw(BATCH, DRAWLIST[DESC])
 	end
 	if ADDITIONAL_LIST then
 		draw_additional()
@@ -513,7 +524,8 @@ end
 
 local function update_test_list()
 	TESTLIST.hud = widget.test_list("hud", test)
-	TESTLIST.desc = widget.test_list("describe", test)
+	TESTLIST.describe = widget.test_list("describe", test)
+	TESTLIST.report = widget.test_list("report", test)
 end
 
 function M.button_enable(name, obj)
@@ -575,6 +587,7 @@ end
 
 function M.init(args)
 	flush("init", args)
+	region.hand.hint = args.hand_hint
 	VTIPS.hud = vtips.layer "hud"
 	VTIPS.desc = vtips.layer "desc"
 	VTIPS.hud.push()
@@ -589,7 +602,9 @@ function M.init(args)
 		set_hud(width, height)
 		for i = 1, #layouts do
 			local name = layouts[i]
-			DRAWLIST[name] = widget.draw_list(name, layouts[name], FONT_ID, SPRITES)
+			if layouts[name] then
+				DRAWLIST[name] = widget.draw_list(name, layouts[name], FONT_ID, SPRITES)
+			end
 		end
 	end
 	function update_desc_list()
@@ -603,7 +618,6 @@ function M.init(args)
 	vtrack.register(d)
 	vmap.register(d)
 	
-	TESTLIST.desc = widget.test_list("describe", test)
 	update_draw_list()
 	update_test_list()
 end

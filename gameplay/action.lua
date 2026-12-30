@@ -20,6 +20,9 @@ local victory = require "gameplay.victory"
 local evoke = require "gameplay.evoke"
 local language = require "core.language"
 local cardlist = require "gameplay.cardlist"
+local handhint = require "gameplay.handhint"
+local report = require "gameplay.report"
+local journal = require "gameplay.journal"
 
 require "gameplay.effect"
 
@@ -175,13 +178,6 @@ local function count_ftl(pile, current_card)
 	end
 end
 
-local function mask_enable(hands)
-	for c, enable in pairs(hands) do
-		vcard.mask(c, enable)
-	end
-	return hands
-end
-
 local function check_settle(hands, play_card)
 	local can_settle = true
 	for c in pairs(hands) do
@@ -231,7 +227,6 @@ local function check_evoke(hands, allow)
 			}
 			if enable then
 				hands[c] = true
-				vcard.mask(c, true)
 			end
 		end
 	end
@@ -268,7 +263,7 @@ local function check_action()
 		end
 	end
 	if ctrl_neutral() or has_society "homeworld" or has_society "colony" then
-		return mask_enable(hands), evoke_card
+		return hands, evoke_card
 	end
 	
 	for c in pairs(hands) do
@@ -277,15 +272,7 @@ local function check_action()
 		end
 	end
 
-	return mask_enable(hands), evoke_card
-end
-
-local function clear_mask(hands)
-	for c, enable in pairs(hands) do
-		if enable then
-			vcard.mask(c)
-		end
-	end
+	return hands, evoke_card
 end
 
 local function disable_action(hands, last_action)
@@ -294,7 +281,6 @@ local function disable_action(hands, last_action)
 			local action = rules.action[c.suit]
 			if action == last_action then
 				hands[c] = false
-				vcard.mask(c)
 			end
 		end
 	end
@@ -315,18 +301,16 @@ local function choose_action(hands, evoke_cards, last_action)
 			if where == "hand" then
 				desc.action = "$(action." .. rules.action[c.suit] .. ")"
 				if hands[c] then
-					if c.suit == "H" and map.is_safe() then
-						desc.desc = "$(action." .. rules.action[c.suit] .. ".desc.safe)"
-					else
-						desc.desc = "$(action." .. rules.action[c.suit] .. ".desc)"
-					end
+					handhint.describe(c, desc)
+					desc.warning = handhint.payment_warning(c)
 					local evoke_state = evoke_cards and evoke_cards[c]
 					if evoke_state and evoke_state.evoke then
 						desc.evoke = "$(tips.action.evoke)"
 					else
 						desc.evoke = nil
 					end
-					vtips.set("tips.action.choose", desc)
+					local only_evoke = desc.evoke and not evoke_state.action
+					vtips.set(only_evoke and "tips.action.only_evoke" or "tips.action.choose", desc)
 				else
 					local action_name = rules.action[c.suit]
 					if action_name == last_action then
@@ -361,7 +345,9 @@ local function choose_action(hands, evoke_cards, last_action)
 			}
 		end
 		local c, where = mouse.click(focus_state, "left")
-		if where == "discard" then
+		if where == "button_report" then
+			report.open()
+		elseif where == "discard" then
 			local n = card.seen()
 			if n > 0 then
 				look.start(n, focus_state)
@@ -385,6 +371,7 @@ local function choose_action(hands, evoke_cards, last_action)
 			MENU[#MENU+1] =	{ "restart", "restart_confirm" }
 			MENU[#MENU+1] =	{ "erasegame", "erasegame_confirm" }
 			local r = menu(MENU)
+			report.show()
 			if r then
 				if r == "CARDLIST" then
 					-- show card list and continue
@@ -429,21 +416,33 @@ return function ()
 		BUTTONS.button2.n = 2
 	end
 	evoke_cards = evoke_cards and check_evoke(hands, action1 ~= "evoke")
+	local hand = card.pile "hand"
+	for _, c in ipairs(hand) do
+		local state = evoke_cards and evoke_cards[c]
+		vcard.mask(c, hands[c], handhint.action(c, hands[c], state, action1))
+	end
 	button_enable(nil, true)
 	vdesktop.set_text("phase", { text = "$(phase.action)", extra = "[blue]$(CHOOSE)[n]" } )
 	vdesktop.button_enable("button_setting", { text = "button.setting" })
+	report.show()
 	local next_action, c = choose_action(hands, evoke_cards, action1)
+	report.hide()
 	vdesktop.button_enable("button_setting", nil)
 	vtips.set()
 	button_enable()
-	clear_mask(hands)
+	for _, c in ipairs(hand) do
+		vcard.mask(c)
+	end
 	if next_action == "plan" then
 		local plan_card = card.plan_blankcard()
 		create_plan_card(plan_card)
+		journal.add("plan", nil, { suit = plan_card.suit, value = plan_card.value })
 	elseif next_action == "evoke" then
+		local before = journal.snapshot()
 		local action = evoke(c, evoke_cards[c], action1)
 		card.add_action(action)
 		if action == "evoke" then
+			journal.add("evoke", before)
 			return flow.state.action
 		else
 			return flow.state[action]
@@ -452,7 +451,9 @@ return function ()
 		return flow.state.init
 	elseif next_action == "STARTMENU" then
 		return flow.state.startmenu
-	elseif next_action ~= "skip" then
+	elseif next_action == "skip" then
+		journal.add("skip", nil, { n = BUTTONS.button2.n })
+	else
 		card.add_action(next_action)
 		return flow.state[next_action]
 	end

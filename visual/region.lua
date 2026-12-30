@@ -181,12 +181,12 @@ function region:update(w, h, x, y)
 	return true
 end
 
-local function draw_card(obj)
+local function draw_card(obj, hint, width)
+	local x, y, scale = obj.x, obj.y, obj.scale
 	if obj._focus_time then
-		vcard.draw(obj.card, focus_args(obj))
-	else
-		vcard.draw(obj.card, obj.x, obj.y, obj.scale)
+		x, y, scale = focus_args(obj)
 	end
+	vcard.draw(obj.card, x, y, scale, hint and hint(obj.card), width)
 end
 
 local function test_card(obj, mx, my)
@@ -220,12 +220,13 @@ function region:draw(x, y)
 			if self._focus == obj.card then
 				focus = obj
 			else
-				draw_card(obj)
+				local next_card = self.hint and self[i+1]
+				draw_card(obj, self.hint, next_card and next_card.x - obj.x)
 			end
 		end
 	end
 	if focus then
-		draw_card(focus)
+		draw_card(focus, self.hint)
 	end
 	vcard.layer()
 end

@@ -2,6 +2,7 @@ local persist = require "gameplay.persist"
 local vtrack = require "visual.track"
 local rules = require "core.rules".track
 local ui = require "core.rules".ui.track
+local math = math
 
 global pairs, error, print
 
@@ -75,18 +76,18 @@ function track.advance(type, n)
 	vtrack.move(type, pos)
 end
 
-function track.use(type, n)
+function track.retreat_amount(type, n)
 	local pos = TRACK[type] or error ("Invalid track type " .. type)
-	local max = rules[type].max
-	if pos == max then
+	return math.min(n, rules[type].max - pos)
+end
+
+function track.use(type, n)
+	local amount = track.retreat_amount(type, n)
+	if amount == 0 then
 		return
 	end
-	pos = pos + n or 1
-	if pos > max then
-		pos = max
-	end
-	TRACK[type] = pos
-	vtrack.move(type, pos)
+	TRACK[type] = TRACK[type] + amount
+	vtrack.move(type, TRACK[type])
 end
 
 function track.setup()
@@ -115,6 +116,11 @@ end
 
 function track.win(t)
 	return TRACK[t] == rules[t].win
+end
+
+function track.distance(t)
+	local r = rules[t]
+	return TRACK[t] - r.win, r.loss and r.loss - TRACK[t]
 end
 
 return track

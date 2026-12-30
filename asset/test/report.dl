@@ -1,0 +1,46 @@
+# Choose the first world, grow in 22 (only +1), skip, pay with the sun.
+# Reveal the hand symbol and inspect the report. Values 2 and 4 lose on M.
+# Counter with 4H or hold the challenge to accept the 2 and inspect the loss.
+setup :
+	---
+	type : track
+	what : M
+	n : -3
+	---
+	type : world
+	sector : 22
+	marker : 1S
+	adv : energy
+	---
+	type : blank
+	---
+	type : blank
+	---
+	type : blank
+	---
+	type : blank
+start :
+	---
+	type : drop
+	---
+	type : galaxy
+	sector : 22
+	n : 4
+	---
+	type : blank
+	marker : 2R
+	---
+	type : blank
+	marker : 1S
+	---
+	type : blank
+	marker : 3K
+	---
+	type : blank
+	marker : 4H
+	---
+	to : seen
+	marker : 2M
+	---
+	to : seen
+	marker : 1H

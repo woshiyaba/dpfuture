@@ -128,7 +128,7 @@ local function settling(advs)
 			vdesktop.draw_pile_focus(enable)
 		end
 		for c in pairs(cards) do
-			vcard.mask(c, enable)
+			vcard.mask(c, enable, enable and "$(hand.colonize)")
 		end
 	end
 	

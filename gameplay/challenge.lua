@@ -3,39 +3,46 @@ local flow = require "core.flow"
 local vtips = require "visual.tips".layer "hud"
 local vcard = require "visual.card"
 local card = require "gameplay.card"
-local rules = require "core.rules".phase
 local challenge_rules = require "core.rules".challenge
 local ui = require "core.rules".ui
 local mouse = require "core.mouse"
-local vdesktop = require "visual.desktop"
 local track = require "gameplay.track"
 local vmap = require "visual.map"
 local map = require "gameplay.map"
 local look = require "gameplay.look"
 local sync = require "gameplay.sync"
 local desktop = require "gameplay.desktop"
+local journal = require "gameplay.journal"
+local report = require "gameplay.report"
 local loadsave = require "core.loadsave"
-local ui = require "core.rules".ui
+local order = require "gameplay.risk".tracks
 
-global pairs, print, ipairs, print_r, error, next, print_r, next, assert
+global ipairs, next
 
 local RIVAL_TOKEN <const> = ui.map.token
 
 local function challenge(challenge_card)
 	local focus_state = {}
 
+	report.show()
 	vcard.mask(challenge_card._back, true)
 	repeat
+		flow.sleep(0)
 		local c = mouse.get(focus_state)
 		if c then
-			if focus_state.object == challenge_card._back then
+			if focus_state.active == "button_report" then
+				vtips.set "tips.action.button_report"
+			elseif focus_state.object == challenge_card._back then
 				vtips.set "tips.challenge.reveal"
 			else
 				vtips.set "tips.challenge.reveal.advice"
 			end
 		end
-		flow.sleep(0)
-	until mouse.click(focus_state, "left") == challenge_card._back
+		local click, where = mouse.click(focus_state, "left")
+		if where == "button_report" then
+			report.open()
+		end
+	until click == challenge_card._back
 	vtips.set()
 
 	card.pickup("challenge", challenge_card)
@@ -51,7 +58,7 @@ local function challenge(challenge_card)
 	card.find_suit("colony", suits, cards)
 	card.find_suit("hand", suits, cards)
 
-	local confirm = desktop.confirm(challenge_card, cards)
+	local confirm = desktop.confirm(challenge_card, cards, "$(hand.challenge)")
 	confirm:set_mask(true)
 
 	local desc = {
@@ -64,10 +71,13 @@ local function challenge(challenge_card)
 	end
 	
 	local accept
+	report.show(need_suit)
 	while true do
 		if mouse.get(focus_state) then
 			confirm.notice = focus_state.object == challenge_card
-			if confirm.notice then
+			if focus_state.active == "button_report" then
+				vtips.set "tips.challenge.report"
+			elseif confirm.notice then
 				vtips.set ("tips.challenge.accept", desc)
 			elseif cards[focus_state.object] then
 				if card.upkeep(focus_state.object) > 0 then
@@ -93,6 +103,7 @@ local function challenge(challenge_card)
 			break
 		elseif cards[c] then
 			-- avoid
+			local before = journal.snapshot()
 			if card.upkeep(c) > 0 then
 				-- use upkeep
 				card.upkeep_change(c, -1)
@@ -102,7 +113,10 @@ local function challenge(challenge_card)
 				card.discard(c)
 				vdesktop.transfer(where, c, "deck")
 			end
+			journal.add("avoid", before, { suit = need_suit })
 			break
+		elseif where == "button_report" then
+			report.open()
 		elseif where == "discard" then
 			confirm:set_mask()
 			local n = card.seen()
@@ -115,13 +129,12 @@ local function challenge(challenge_card)
 		flow.sleep(0)
 	end
 
+	report.hide()
 	confirm:set_mask()
 	vtips.set()
 	
 	return accept
 end
-
-local order = { "M", "S", "X", "C" }
 
 local function gen_effect(desc, type)
 	local name = challenge_rules[type]
@@ -136,7 +149,7 @@ local function gen_effect(desc, type)
 		for _, t in ipairs(order) do
 			if rule[t] then
 				desc.track = "$(hud." .. t .. ".logo)" .. "$(hud." .. t .. ")"
-				desc.dec = rule[t]
+				desc.dec = track.retreat_amount(t, rule[t])
 				break
 			end
 		end
@@ -147,7 +160,7 @@ local function gen_effect(desc, type)
 		for _, t in ipairs(order) do
 			if rule[t] then
 				desc[track_key] = "$(hud." .. t .. ".logo)" .. "$(hud." .. t .. ")"
-				desc[dec_key] = rule[t]
+				desc[dec_key] = track.retreat_amount(t, rule[t])
 				track_key = "track2"
 				dec_key = "dec2"
 			end
@@ -155,6 +168,9 @@ local function gen_effect(desc, type)
 		if desc.dec2 > desc.dec1 then
 			desc.track1, desc.track2 = desc.track2, desc.track1
 			desc.dec1, desc.dec2 = desc.dec2, desc.dec1
+		end
+		if desc.dec2 == 0 then
+			desc.challenge_desc = "$(tips.challenge.desc.single)"
 		end
 	end
 end
@@ -173,6 +189,7 @@ local function accept_challenge(card_suit)
 	vdesktop.transfer("deck", card_value, "float")
 	flow.sleep(1)
 	local challenge_type = card_value.value .. card_suit.suit
+	report.show(card_suit.suit, card_value.value)
 	local challenge_type_text = card_value.value .. card.suit_info(card_suit)
 	local desc = {
 		suit = challenge_type_text,
@@ -181,7 +198,9 @@ local function accept_challenge(card_suit)
 	local focus_state = {}
 	while true do
 		if mouse.get(focus_state) then
-			if focus_state.object == card_suit then
+			if focus_state.active == "button_report" then
+				vtips.set "tips.challenge.report"
+			elseif focus_state.object == card_suit then
 				desc.card = card.suit_info(card_suit)
 				gen_effect(desc, challenge_type)
 				vtips.set("tips.challenge.effect", desc)
@@ -195,8 +214,11 @@ local function accept_challenge(card_suit)
 				vtips.set()
 			end
 		end
-		local c = mouse.click(focus_state, "left")
-		if c == card_suit or c == card_value then
+		local c, where = mouse.click(focus_state, "left")
+		if where == "button_report" then
+			report.open()
+		elseif c == card_suit or c == card_value then
+			report.hide()
 			card.discard(card_suit)
 			vcard.mask(card_suit)
 			vdesktop.transfer("float", card_suit, "deck")
@@ -386,11 +408,11 @@ return function ()
 		end
 		if challenge(c) then
 			local ctype = accept_challenge(c)
+			local before = journal.snapshot()
 			local lost = execute_challenge(challenge_rules[ctype])
-			if lost then
-				print_r(lost)
-			end
-			if desktop.check_lost(lost) then
+			local failed = desktop.check_lost(lost)
+			journal.add("challenge", before, { name = challenge_rules[ctype] })
+			if failed then
 				return flow.state.loss
 			end
 		else

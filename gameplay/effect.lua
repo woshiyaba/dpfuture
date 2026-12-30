@@ -471,7 +471,7 @@ function effect:discard_one_card(phase, advname, action)
 	end
 	self:reset()
 	for _, c in ipairs(discards) do
-		vcard.mask(c, WARNING_MASK)
+		vcard.mask(c, WARNING_MASK, "$(hand.discard)")
 	end
 	local focus_state = {}
 	local confirm = {}
@@ -512,7 +512,7 @@ function effect:discard_one_card(phase, advname, action)
 				if d > DURATION then
 					d = DURATION
 					c._progress = nil
-					vcard.mask(c, true)
+					vcard.mask(c, true, "$(hand.discard)")
 				else
 					local duration = d / DURATION
 					c._progress = duration
@@ -528,7 +528,7 @@ function effect:discard_one_card(phase, advname, action)
 					else
 						local duration = d / DURATION
 						if c._progress == nil then
-							vcard.mask(c, WARNING_MASK)
+							vcard.mask(c, WARNING_MASK, "$(hand.discard)")
 						end
 						c._progress = duration
 					end

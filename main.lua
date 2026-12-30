@@ -12,6 +12,7 @@ local localization = require "core.localization"
 local config = require "core.rules".ui
 local test = require "gameplay.test"
 local loadsave = require "core.loadsave"
+local journal = require "gameplay.journal"
 local track = require "gameplay.track"
 local vbutton = require "visual.button"
 local mouse = require "core.mouse"
@@ -59,6 +60,7 @@ end
 
 vdesktop.init {
 	batch = args.batch,
+	hand_hint = require "gameplay.handhint".label,
 	font_id = language.font_id(LANG),
 	sprites = soluna.load_sprites "asset/sprites.dl",
 	width = args.width,
@@ -110,7 +112,7 @@ local states = {
 }
 
 for _, action in ipairs(states) do
-	game[action] = require ("gameplay." .. action)
+	game[action] = journal.wrap(action, require ("gameplay." .. action))
 end
 
 function game.idle()

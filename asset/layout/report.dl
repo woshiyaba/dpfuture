@@ -1,0 +1,94 @@
+id : screen
+region : background
+background : 0x990B233A
+justify : center
+alignItems : center
+panel :
+	width : 94%
+	maxWidth : 960
+	height : 594
+	background : 0xFFF0F6FA
+	header :
+		height : 58
+		background : 0xFF123C59
+		direction : row
+		padding : 14
+		title :
+			flex : 1
+			text : report.title
+			env : state
+			size : 22
+			color : 0xFFFFFF
+			text_align : LV
+		close :
+			flex : 1
+			text : report.close
+			size : 16
+			color : 0xC5E6F9
+			text_align : RV
+	body :
+		direction : row
+		padding : 14
+		gap : 14
+		flex : 1
+		progress :
+			background : 0xFFFFFFFF
+			padding : 12
+			flex : 0.92
+			title :
+				text : report.require
+				size : 19
+				color : 0x075B87
+				height : 32
+			data :
+				text : report.goals
+				size : 16
+				height : 38
+				env : state
+			title :
+				text : report.paths
+				size : 19
+				color : 0x075B87
+				height : 32
+			data :
+				text : report.territory
+				size : 16
+				height : 32
+				env : state
+			tracks :
+				text : report.tracks
+				size : 16
+				height : 82
+				env : state
+			title :
+				text : report.detail
+				size : 19
+				color : 0x075B87
+				height : 34
+				env : state
+			detail :
+				children : detail
+			note :
+				text : report.note
+				size : 14
+				color : 0x44637B
+				height : 46
+				text_align : LV
+				env : state
+		journal :
+			flex : 1.08
+			background : 0xFFFFFFFF
+			padding : 12
+			title :
+				height : 32
+				text : report.journal
+				size : 19
+				color : 0x075B87
+			events :
+				children : event
+			legend :
+				text : report.legend
+				color : 0x44637B
+				size : 14
+				height : 44
+				text_align : LV

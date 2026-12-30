@@ -268,6 +268,7 @@ function save.sync_game(name, desktop)
 	desktop.game.seed = desktop.seed
 	print("PHASE", desktop.phase,  "SEEN", desktop.game.seen, "SEED", desktop.game.seed)
 	data.game = check_game("game", desktop.game)
+	data.events = desktop.events
 	print_r("UPKEEP", data.game.upkeep)
 	for _, name in ipairs(pile_list) do
 		print_pile(name, data.game[name])

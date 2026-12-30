@@ -60,17 +60,17 @@ desktop :
 		minWidth: 430
 		flex : 1
 		setting :
-			position : absolute
-			top : 0
-			left : 0
 			width : 100%
 			maxWidth : 640
-			height : 30
+			height : 46
+			direction : row
+			gap : 6
+			report :
+				flex : 1
+				size : 15
+				region : button_report
 			setting :
-				position : absolute
-				top : 0
-				right : 0
-				width : 30
+				width : 34
 				height : 100%
 				text_align : C
 				size : 26

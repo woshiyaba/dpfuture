@@ -114,6 +114,7 @@ function card.setup()
 	game.seen = 0 -- seen cards of drawpile
 	game.upkeep = {}
 	GAME = persist.init("game", game)
+	persist.init("events", {})
 end
 
 local function gen_civ(c)
@@ -476,6 +477,17 @@ function card.cleanup()
 	persist.drop "game"
 end
 
+-- Short alternatives for the hand. Other advancements already have a one-line effect.
+local hand_effect = {
+	computation = "$(hand.computation)",
+	industry = "$(hand.industry)",
+	energy = "$(hand.draw_one)",
+	government = "$(hand.government)",
+	society = "$(hand.society)",
+	biology = "$(hand.biology)",
+	genetics = "$(hand.genetics)",
+}
+
 local function gen_adv_desc(adv)
 	if adv == nil then
 		return
@@ -486,12 +498,14 @@ local function gen_adv_desc(adv)
 		adv._name = nil
 		adv._stage = nil
 		adv._desc = nil
+		adv._hint = nil
 	else
 		local adv_name = advancement.name(adv.suit, adv.value)
 		local prefix = "$(adv."..advancement.name(adv.suit, adv.value).."."
 		adv._suit = card.suit_info(adv)
 		adv._name = advancement.info(adv_name, "name").. "." .. adv.era
 		adv._desc = advancement.info(adv_name, "desc")
+		adv._hint = hand_effect[adv_name] or adv._desc
 		local stage = advancement.stage(adv.suit, adv.value)
 		adv._stage = "[[$(".. stage .. ".card)]"
 		adv._stage_focus = "[blue]" .. adv._stage .. "[n]"

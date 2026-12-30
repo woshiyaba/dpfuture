@@ -20,3 +20,6 @@ print_r("NEUTRAL", setup.neutral())
 
 persist.save "test.dl"
 ]]
+
+local check_report = require "test.report"
+check_report(...)

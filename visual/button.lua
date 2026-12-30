@@ -35,7 +35,7 @@ local function update_text(obj, key)
 end
 
 local function update_all(obj)
-	obj.color = NORMAL_COLOR
+	obj.color = obj._env.normal or NORMAL_COLOR
 	obj.text = update_text(obj._env, "text")
 	obj._text = nil
 	return obj
@@ -162,7 +162,7 @@ function button.test(name, flag, mx, my, w, h)
 			return true
 		end
 	end
-	obj.color = NORMAL_COLOR
+	obj.color = obj._env.normal or NORMAL_COLOR
 	return false
 end
 

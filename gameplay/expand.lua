@@ -126,7 +126,7 @@ local function choose_wonder(wonders, cards)
 	
 	local discard = vdesktop.draw_pile_focus()
 	
-	local confirm = desktop.confirm(discard, cards)
+	local confirm = desktop.confirm(discard, cards, "$(hand.wonder." .. w.wonder .. ")")
 	confirm:set_mask(true)
 
 	local focus_state = {}

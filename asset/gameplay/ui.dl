@@ -13,10 +13,21 @@ desktop :
 	focus_duration : 30
 	colony_line : 5
 	colony_line_spacing : 30
+report :
+	entries : 12
 card :
 	mask_normal : 0x2000ff00
 	mask_focus : 0x8000ff00
 	mask_warning : 0x20ff0000
+	hint :
+		left : 15
+		right : 5
+		center_y : 90
+		tech_center_y : 76
+		height : 24
+		size : 15
+		color : 0x075B87
+		inactive : "[596B7B]"
 map :
 	focus_color : 0x00ff00
 	mask_color : 0x4000ff00

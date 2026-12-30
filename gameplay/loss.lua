@@ -5,7 +5,7 @@ local card = require "gameplay.card"
 local sync = require "gameplay.sync"
 local loadsave = require "core.loadsave"
 local track = require "gameplay.track"
-local map = require "gameplay.map"
+local report = require "gameplay.report"
 
 return function()
 	loadsave.sync_game "loss"
@@ -29,15 +29,19 @@ return function()
 		text = "button.restart",
 	}	
 	vdesktop.button_enable("button1", button)
+	report.show()
 	local focus_state = {}
 	while true do
 		mouse.get(focus_state)
 		local c , btn = mouse.click(focus_state, "left")
-		if btn == "button1" then
+		if btn == "button_report" then
+			report.open()
+		elseif btn == "button1" then
 			break
 		end
 		flow.sleep(0)
 	end
+	report.hide()
 	vdesktop.button_enable("button1", nil)
 	card.next_turn()
 	vdesktop.set_text("phase", { extra = false })
