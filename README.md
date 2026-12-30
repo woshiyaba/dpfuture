@@ -1,14 +1,45 @@
 # Deep Future
 
-<div align="center">
+[简体中文](./README.zh-CN.md) · [Play the upstream version online](https://cloudwu.github.io/deepfuture)
 
-<strong><a href="https://cloudwu.github.io/deepfuture">>> Play Online <<</a></strong>
+## Quick start
 
-</div>
+### Apple silicon Macs running macOS 26 or later
 
-[简体中文](./README.zh-CN.md)
+The [Soluna runtime `soluna-m`](./soluna-m.NOTICE) is included. You can skip the engine download, submodule checkout and build.
 
-> Settle worlds, advance techs, and endlessly evolve your galaxy's deep future. 
+**First launch** — clone the repository and start the game in Terminal.
+
+```sh
+git clone https://github.com/woshiyaba/dpfuture.git
+cd dpfuture
+./soluna-m main.game
+```
+
+**Already have the project?** Run this command from the directory containing `main.game`.
+
+```sh
+./soluna-m main.game
+```
+
+If you see `Permission denied`, run `chmod +x ./soluna-m` once and try again.
+
+### Windows and Linux
+
+Clone this repository or download and extract the source archive. Download the matching [Soluna runtime](https://github.com/cloudwu/soluna/releases/tag/nightly) (API 3), place it next to `main.game` and run the command from that directory.
+
+| Platform | Runtime filename | Launch command |
+| --- | --- | --- |
+| Windows x64 (PowerShell) | `soluna-windows-amd64.exe` | `.\soluna-windows-amd64.exe main.game` |
+| Linux x64 | `soluna-linux-amd64` | `./soluna-linux-amd64 main.game` |
+
+On Linux, run `chmod +x ./soluna-linux-amd64` before the first launch. For Simplified Chinese, install `WenQuanYi Micro Hei` if needed.
+
+On other platforms, including Intel Macs, install a compatible [Soluna](https://github.com/cloudwu/soluna) runtime (API 3). If `soluna` is on your `PATH`, run `soluna main.game` from the project root.
+
+## About the game
+
+> Settle worlds, advance techs, and endlessly evolve your galaxy's deep future.
 
 This is a digital version of the board game [Deep Future](https://boardgamegeek.com/boardgame/194986/deep-future) originally designed by [R. Winder](https://boardgamegeek.com/boardgamedesigner/89526/r-winder). Both English and Simplified Chinese are supported. It can be played on Windows, Linux, and macOS.
 
@@ -19,39 +50,6 @@ The [rules](./rules/Deep_Future_Rules_1_6.pdf) include tables and guidelines for
 ## Screenshots
 
 <img width="2046" height="1534" alt="deepfuture" src="https://github.com/user-attachments/assets/2c9b8f80-20be-4377-902e-406615aa1691" />
-
-## How to Play
-
-### Play Online
-
-Click the "Play Online" button above to play the game in your browser.
-
-### Play Locally
-
-#### Apple silicon Macs running macOS 26 or later
-
-This repository includes the [Soluna runtime `soluna-m`](./soluna-m.NOTICE). A regular clone is enough to play. You can skip the engine submodule and build steps.
-
-```sh
-git clone https://github.com/woshiyaba/dpfuture.git
-cd dpfuture
-./soluna-m main.game
-```
-
-#### Other platforms
-
-- Download [soluna](https://github.com/cloudwu/soluna/releases/tag/nightly) (the game engine runtime).
-- Clone the game repository.
-- (Optional) For Linux users with Simplified Chinese, install the font `WenQuanYi Micro Hei`.
-- Run following command in the game directory:
-
-```sh
-# Unix-like
-soluna main.game
-
-# Windows
-soluna.exe main.game
-```
 
 ## Testing & Feedback
 

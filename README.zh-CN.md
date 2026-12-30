@@ -1,12 +1,43 @@
 # 深远未来
 
-<div align="center">
+[English](./README.md) · [原版在线体验](https://cloudwu.github.io/deepfuture)
 
-<strong><a href="https://cloudwu.github.io/deepfuture">>> 在线体验 <<</a></strong>
+## 快速启动
 
-</div>
+### Apple 芯片 Mac（macOS 26 及以上）
 
-[English](./README.md)
+仓库已内置 [Soluna 运行时 `soluna-m`](./soluna-m.NOTICE)，无需下载或编译引擎，也无需拉取子模块。
+
+**首次启动**时，在终端中克隆仓库并运行游戏。
+
+```sh
+git clone https://github.com/woshiyaba/dpfuture.git
+cd dpfuture
+./soluna-m main.game
+```
+
+**已下载项目**的用户只需在 `main.game` 所在目录运行一条命令。
+
+```sh
+./soluna-m main.game
+```
+
+如果提示 `Permission denied`，先执行一次 `chmod +x ./soluna-m`，再重新启动。
+
+### Windows 和 Linux
+
+克隆本仓库或下载并解压代码。从 [Soluna 发布页](https://github.com/cloudwu/soluna/releases/tag/nightly) 下载对应的运行时（API 3），放在 `main.game` 所在目录，然后在该目录启动游戏。
+
+| 平台 | 运行时文件名 | 启动命令 |
+| --- | --- | --- |
+| Windows x64（PowerShell） | `soluna-windows-amd64.exe` | `.\soluna-windows-amd64.exe main.game` |
+| Linux x64 | `soluna-linux-amd64` | `./soluna-linux-amd64 main.game` |
+
+Linux 首次运行前执行 `chmod +x ./soluna-linux-amd64`。如缺少中文字体，可安装 `WenQuanYi Micro Hei`。
+
+其他平台（包括 Intel Mac）需自行安装兼容的 [Soluna](https://github.com/cloudwu/soluna)（API 3）。如果 `soluna` 已加入 `PATH`，在项目根目录运行 `soluna main.game` 即可。
+
+## 游戏介绍
 
 > 拓殖星球，发展科技，永无止境地进化你银河系的深远未来。
 
@@ -19,39 +50,6 @@
 ## 游戏截图
 
 <img width="2044" height="1532" alt="deepfuture-zhcn" src="https://github.com/user-attachments/assets/5c00b920-02bf-4bec-a850-4d22ba0f0c77" />
-
-## 如何游玩
-
-### 在线体验
-
-点击上方“在线体验”按钮，即可在浏览器中游玩游戏。
-
-### 本地体验
-
-#### Apple 芯片 Mac（macOS 26 及以上）
-
-仓库已包含 [Soluna 运行时 `soluna-m`](./soluna-m.NOTICE)。直接克隆即可，无需拉取引擎子模块或编译。
-
-```sh
-git clone https://github.com/woshiyaba/dpfuture.git
-cd dpfuture
-./soluna-m main.game
-```
-
-#### 其他平台
-
-- 下载 [soluna](https://github.com/cloudwu/soluna/releases/tag/nightly)（游戏引擎运行时框架）。
-- 克隆本游戏仓库。
-- （可选）Linux 用户如需简体中文，请安装字体 `WenQuanYi Micro Hei`。
-- 在游戏目录下运行以下命令：
-
-```sh
-# 类 Unix 系统
-soluna main.game
-
-# Windows 系统
-soluna.exe main.game
-```
 
 ## 测试与反馈
 
