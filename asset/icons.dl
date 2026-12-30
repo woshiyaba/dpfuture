@@ -1,0 +1,102 @@
+--
+name : sun
+image : icons/sun.png
+--
+name : moon
+image : icons/moon.png
+--
+name : heart
+image : icons/heart.png
+--
+name : skull
+image : icons/skull.png
+--
+name : hand
+image : icons/hand.png
+--
+name : foot
+image : icons/foot.png
+--
+name : people
+image : icons/people.png
+--
+name : coin
+image : icons/coin.png
+--
+name : cube
+image : icons/cube.png
+--
+name : planet
+image : icons/planet.png
+--
+name : tech
+image : icons/atom.png
+--
+name : might
+image : icons/sword.png
+--
+name : start
+image : icons/start.png
+--
+name : star
+image : icons/star.png
+--
+name : circle
+image : icons/circle.png
+--
+name : cross
+image : icons/cross.png
+--
+name : card
+image : icons/card.png
+--
+name : discard
+image : icons/discard.png
+--
+name : stack
+image : icons/stack.png
+--
+name : lbutton
+image : icons/lbutton.png
+--
+name : rbutton
+image : icons/rbutton.png
+--
+name : blankcard
+image : icons/blank.png
+--
+name : worldcard
+image : icons/world.png
+--
+name : techcard
+image : icons/tech.png
+--
+name : civcard
+image : icons/civ.png
+--
+name : token
+image : icons/coin.png
+--
+name : eye
+image : icons/eye.png
+--
+name : stable
+image : icons/balance.png
+--
+name : culture
+image : icons/mask.png
+--
+name : xeno
+image : icons/alien.png
+--
+name : blackman
+image : icons/blackpeople.png
+--
+name : gear
+image : icons/gear.png
+--
+name : sector
+image : icons/hex.png
+--
+name : civ
+image : icons/museum.png

@@ -1,0 +1,25 @@
+id : card
+image : cardblank
+width : 200
+height : 280
+padding : 10
+corner :
+	text : card.corner
+	text_align : T
+	size : 20
+	position : absolute
+	width : 40
+	height : 40
+title :
+	text : card.blank.name
+	size : 18
+	flex : 0.1
+	text_align : C
+info :
+	text : card.blank.info
+	size : 14
+	flex : 0.8
+	text_align : V
+blank :
+	flex : 0.1
+	

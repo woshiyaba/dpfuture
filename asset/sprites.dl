@@ -1,0 +1,25 @@
+--
+name : cardworld
+filename : cardworld.png
+--
+name : cardblank
+filename : cardblank.png
+--
+name : cardciv
+filename : cardciv.png
+--
+name : hex
+filename : hex.png
+--
+name : core
+filename : core.png
+--
+name : arcb
+filename : arcb.alpha.png	#alpha channel only
+x : -0.5
+y : -0.5
+--
+name : arcf
+filename : arcf.alpha.png
+x : -0.5
+y : -0.5

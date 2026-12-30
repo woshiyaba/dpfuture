@@ -1,0 +1,38 @@
+# test INFRASTRUCURE advancement
+
+setup :
+	---
+	type : world
+	name : TEST
+	sector : 66
+	marker : 1K
+	adv :
+		art
+		infrastructure
+		infrastructure
+start :
+	---
+	to : hand
+	type : tech
+	name : TEST
+	adv :
+		art
+		infrastructure
+		infrastructure
+	---
+	to : colony
+	type : world
+	sector : 22
+	name : TEST
+	adv :
+		art
+		infrastructure
+		infrastructure
+	---
+	to : homeworld
+	type : tech
+	name : TEST
+	adv :
+		art
+		infrastructure
+		infrastructure

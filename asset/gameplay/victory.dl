@@ -1,0 +1,21 @@
+condition :
+	sectors : 12
+	people : 25
+	tech : 3
+	colony : 4
+advancement : 2
+wonder : 5
+name :
+	territory
+	population
+	culture
+	might
+	stability
+	xeno
+symbol:
+	territory : T
+	population : P
+	culture : C
+	might : M
+	stability : S
+	xeno : X
